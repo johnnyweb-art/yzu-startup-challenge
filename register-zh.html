@@ -672,6 +672,7 @@ const CENTER_MAIL = "yzuiic@saturn.yzu.edu.tw";
 const COURSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScOqkxokGT7WK2H6GxczXbYgsCe7uGp72kc4576gtASN6z0xQ/viewform";
 /* 9/16 開跑說明會之線上說明短片。留空時時程軸與聯絡區塊不顯示短片連結。 */
 const VIDEO_URL = "https://reurl.cc/GgazLy";
+const ANNOUNCE_URL = "final-announcement-zh.pdf";  /* 決賽公告 PDF（與網頁同資料夾） */
 
 /* ---------- 賽程資料（唯一事實來源：核心設定檔） ---------- */
 const STAGES = [
@@ -686,7 +687,7 @@ const STAGES = [
   {d:"11/11（三）",  t:"提案診所（一對一健檢）",     n:"晉級隊伍", s:"2026-11-11", e:"2026-11-11", key:true},
 
   {d:"12/7（一）",  t:"決賽簡報檔繳交截止",         n:"17:00", s:"2026-12-07", e:"2026-12-07"},
-  {d:"12/11（五）",   t:"決賽 Demo Day 暨頒獎典禮",   n:"13:00 至 17:30．元智大學社會創新基地．簡報 5 分鐘＋問答 3 分鐘", s:"2026-12-11", e:"2026-12-11"}
+  {d:"12/11（五）",   t:"決賽 Demo Day 暨頒獎典禮",   n:"12:30 起分批報到，13:35 開始，17:50 頒獎結束．元智大學六館 104、105 教室．簡報 5 分鐘＋答辯 3 分鐘", s:"2026-12-11", e:"2026-12-11", ann:true}
 ];
 
 const OPEN  = new Date("2026-09-14T00:00:00+08:00");
@@ -832,6 +833,9 @@ const FINAL = new Date("2026-12-11T17:30:00+08:00");
     }
     if(s.vid && VIDEO_URL && VIDEO_URL.trim()){
       reg += '<p class="reg"><a href="' + VIDEO_URL + '" target="_blank" rel="noopener">觀看說明會短片 &rarr;</a></p>';
+    }
+    if(s.ann && ANNOUNCE_URL && ANNOUNCE_URL.trim()){
+      reg += '<p class="reg"><a href="' + ANNOUNCE_URL + '" target="_blank" rel="noopener">決賽公告（時間、地點與流程）&rarr;</a></p>';
     }
     return '<div class="' + cls + '">' +
            '<p class="d">' + s.d + '</p>' +

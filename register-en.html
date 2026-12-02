@@ -680,6 +680,7 @@ const CENTER_MAIL = "yzuiic@saturn.yzu.edu.tw";
 const COURSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScOqkxokGT7WK2H6GxczXbYgsCe7uGp72kc4576gtASN6z0xQ/viewform";
 /* Short briefing video for the 16 Sep kick-off. Left empty, no video link is shown. */
 const VIDEO_URL = "https://reurl.cc/GgazLy";
+const ANNOUNCE_URL = "final-announcement-en.pdf";  /* final announcement PDF (same folder as this page) */
 
 /* ---------- Schedule data (single source of truth: core spec file) ---------- */
 const STAGES = [
@@ -694,7 +695,7 @@ const STAGES = [
   {d:"11 Nov (Wed)", t:"Proposal Clinic (one-on-one review)", n:"Finalist teams", s:"2026-11-11", e:"2026-11-11", key:true},
 
   {d:"7 Dec (Mon)", t:"Final slide deck due",        n:"17:00", s:"2026-12-07", e:"2026-12-07"},
-  {d:"11 Dec (Fri)",  t:"Final Demo Day and awards ceremony", n:"13:00 to 17:30. YZU Social Innovation Base. 5-minute pitch plus 3-minute Q and A", s:"2026-12-11", e:"2026-12-11"}
+  {d:"11 Dec (Fri)",  t:"Final Demo Day and awards ceremony", n:"Check-in by batch from 12:30; first pitch 13:35; awards end 17:50. Rooms 104 and 105, Building 6, YZU. 5-minute pitch plus 3-minute Q and A", s:"2026-12-11", e:"2026-12-11", ann:true}
 ];
 
 const OPEN  = new Date("2026-09-14T00:00:00+08:00");
@@ -840,6 +841,9 @@ const FINAL = new Date("2026-12-11T17:30:00+08:00");
     }
     if(s.vid && VIDEO_URL && VIDEO_URL.trim()){
       reg += '<p class="reg"><a href="' + VIDEO_URL + '" target="_blank" rel="noopener">Watch the briefing video &rarr;</a></p>';
+    }
+    if(s.ann && ANNOUNCE_URL && ANNOUNCE_URL.trim()){
+      reg += '<p class="reg"><a href="' + ANNOUNCE_URL + '" target="_blank" rel="noopener">Final announcement (time, venue and programme) &rarr;</a></p>';
     }
     return '<div class="' + cls + '">' +
            '<p class="d">' + s.d + '</p>' +

@@ -125,6 +125,8 @@ a{color:inherit}
 .status .dot.live{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .status b{font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; font-variant-numeric:tabular-nums}
+.status a{font-weight:700; color:var(--deep-gold); text-decoration:underline; text-underline-offset:3px; white-space:nowrap}
+.status a:hover{text-decoration-thickness:2px}
 
 .facts{
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
@@ -693,7 +695,7 @@ const STAGES = [
 const OPEN  = new Date("2026-09-14T00:00:00+08:00");
 const CLOSE = new Date("2026-10-16T17:00:00+08:00");
 const ANNOUNCE = new Date("2026-11-03T23:59:59+08:00");
-const FINAL = new Date("2026-12-11T17:30:00+08:00");
+const FINAL = new Date("2026-12-11T18:00:00+08:00");
 
 /* ---------- 表單網址接線 ---------- */
 (function wireLinks(){
@@ -730,7 +732,7 @@ const FINAL = new Date("2026-12-11T17:30:00+08:00");
   } else if(now <= ANNOUNCE){
     html = '報名已截止．資格審查與初審進行中';
   } else if(now <= FINAL){
-    html = '晉級名單已公告．決賽 12/11 登場';
+    html = '決賽 12/11（五）13:35 開始．<a href="' + ANNOUNCE_URL + '" target="_blank" rel="noopener">看決賽公告 &rarr;</a>';
   } else {
     html = '第一屆賽程已結束．感謝所有參賽隊伍';
   }

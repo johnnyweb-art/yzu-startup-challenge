@@ -127,6 +127,8 @@ a{color:inherit}
 .status .dot.live{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .status b{font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; font-variant-numeric:tabular-nums}
+.status a{font-weight:700; color:var(--deep-gold); text-decoration:underline; text-underline-offset:3px; white-space:nowrap}
+.status a:hover{text-decoration-thickness:2px}
 
 .facts{
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
@@ -701,7 +703,7 @@ const STAGES = [
 const OPEN  = new Date("2026-09-14T00:00:00+08:00");
 const CLOSE = new Date("2026-10-16T17:00:00+08:00");
 const ANNOUNCE = new Date("2026-11-03T23:59:59+08:00");
-const FINAL = new Date("2026-12-11T17:30:00+08:00");
+const FINAL = new Date("2026-12-11T18:00:00+08:00");
 
 /* ---------- Wire up the form links ---------- */
 (function wireLinks(){
@@ -738,7 +740,7 @@ const FINAL = new Date("2026-12-11T17:30:00+08:00");
   } else if(now <= ANNOUNCE){
     html = 'Registration has closed. Eligibility check and preliminary review under way';
   } else if(now <= FINAL){
-    html = 'Finalists announced. Final Demo Day on 11 Dec';
+    html = 'Final on Fri 11 Dec, first pitch 13:35. <a href="' + ANNOUNCE_URL + '" target="_blank" rel="noopener">Read the final announcement &rarr;</a>';
   } else {
     html = 'The first edition has finished. Thank you to every team that entered';
   }

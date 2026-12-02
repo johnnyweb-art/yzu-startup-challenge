@@ -118,6 +118,18 @@ a{color:inherit; text-decoration:none}
 .sessions .note{margin-top:.9rem; font-size:.76rem; color:var(--soft); line-height:1.65}
 @media (max-width:30rem){ .sessions li{grid-template-columns:1fr} }
 
+/* 決賽公告橫幅（12/11 18:00 後自動隱藏） */
+.final{display:flex; align-items:center; gap:.8rem 1.4rem; flex-wrap:wrap;
+  margin-top:1.4rem; padding:1.05rem 1.25rem; border:1.5px solid var(--gold);
+  border-radius:3px; background:rgba(201,162,39,.14)}
+.final[hidden]{display:none}
+.final .tag{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:.8rem;
+  letter-spacing:.14em; color:#22190A; background:var(--gold); padding:.15rem .55rem; border-radius:2px; white-space:nowrap}
+.final .txt{flex:1; min-width:15rem; font-size:.95rem; font-weight:500; line-height:1.6}
+.final .txt i{display:block; font-style:normal; font-weight:400; font-size:.84em; color:var(--mid)}
+.final .btns{display:flex; gap:.55rem; flex-wrap:wrap}
+.final .go{padding:.55rem .95rem; font-size:.88rem}
+
 /* 資訊條 */
 .facts{margin-top:2.4rem; padding-top:1.4rem; border-top:1px solid var(--line);
   display:grid; gap:1rem 2rem; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
@@ -135,6 +147,15 @@ footer b{color:var(--mid); font-weight:500}
   <div class="mark">
     <b>元創盃</b>
     <span>YZU Startup Challenge 2026</span>
+  </div>
+
+  <div class="final" id="finalBand">
+    <span class="tag">決賽公告　FINAL</span>
+    <p class="txt">12/11（五）決賽暨頒獎典禮．元智大學六館 104、105 教室．13:35 開始<i>Final and awards ceremony, Fri 11 Dec, Rooms 104 and 105, Building 6. First pitch 13:35</i></p>
+    <div class="btns">
+      <a class="go" href="final-announcement-zh.pdf" target="_blank" rel="noopener">中文公告 <span class="arw">&rarr;</span></a>
+      <a class="go" href="final-announcement-en.pdf" target="_blank" rel="noopener">English <span class="arw">&rarr;</span></a>
+    </div>
   </div>
 
   <div class="title">
@@ -240,6 +261,15 @@ const VIDEO_URL = "https://reurl.cc/GgazLy";
     const el = document.getElementById("courseCta");
     if(el && COURSE_URL && COURSE_URL.trim()){
       el.href = COURSE_URL; el.target = "_blank"; el.rel = "noopener"; el.hidden = false;
+    }
+  }catch(e){}
+})();
+
+/* 決賽公告橫幅：12/11 18:00 後自動隱藏 */
+(function finalBand(){
+  try{
+    if(new Date() > new Date("2026-12-11T18:00:00+08:00")){
+      document.getElementById("finalBand").hidden = true;
     }
   }catch(e){}
 })();
